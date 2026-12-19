@@ -1,0 +1,11 @@
+# Manual test cases
+- Short paragraph: returns a brief summary with the main idea.
+- Long article: returns a meaningful summary without losing key points.
+- Academic content: includes objectives and findings when stated.
+- Short, Medium, and Detailed: each produces the selected level of detail.
+- Empty input: asks the user to enter text.
+- TXT upload: summarizes the file contents.
+- Text-based PDF upload: extracts and summarizes its text.
+- Unrelated content: summarizes only the supplied text.
+- Missing/invalid API key: displays a clear error.
+- Copy button: copies the generated summary.

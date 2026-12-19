@@ -1,0 +1,11 @@
+const input=document.getElementById("inputText"),file=document.getElementById("fileInput"),summary=document.getElementById("summary"),statusBox=document.getElementById("status"),run=document.getElementById("summarizeBtn"),copy=document.getElementById("copyBtn");
+const words=s=>s.trim()?s.trim().split(/\s+/).length:0;
+function count(){document.getElementById("inputCount").textContent=words(input.value)+" words"}input.addEventListener("input",count);
+file.addEventListener("change",()=>document.getElementById("fileName").textContent=file.files[0]?.name||"No file selected");
+run.addEventListener("click",async()=>{statusBox.textContent="";if(!input.value.trim()&&!file.files[0]){statusBox.textContent="Please paste text or choose a TXT/PDF file.";return}
+const data=new FormData();data.append("text",input.value);data.append("length",document.getElementById("length").value);data.append("language",document.getElementById("language").value);if(file.files[0])data.append("file",file.files[0]);
+run.disabled=true;run.textContent="Generating summary...";summary.textContent="Please wait while the AI analyzes your text...";copy.disabled=true;
+try{const r=await fetch("/summarize",{method:"POST",body:data}),j=await r.json();if(!r.ok)throw Error(j.error||"Something went wrong.");summary.textContent=j.summary;document.getElementById("inputCount").textContent=j.original_words+" words";document.getElementById("outputCount").textContent=j.summary_words+" words";copy.disabled=false}
+catch(e){summary.textContent="Your summary will appear here.";statusBox.textContent=e.message}finally{run.disabled=false;run.textContent="Summarize text"}});
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary.textContent);statusBox.style.color="#027a48";statusBox.textContent="Summary copied to clipboard."}catch{statusBox.textContent="Copy failed. Select and copy manually."}});
+document.getElementById("clearBtn").addEventListener("click",()=>{input.value="";file.value="";document.getElementById("fileName").textContent="No file selected";summary.textContent="Your summary will appear here.";document.getElementById("outputCount").textContent="0 words";statusBox.textContent="";copy.disabled=true;count()});

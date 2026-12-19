@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Text Summarizer</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="wrap"><header><small>AI-POWERED WRITING TOOL</small><h1>AI Text Summarizer</h1>
+<p>Turn lengthy articles and documents into clear, meaningful summaries.</p></header>
+<section class="panel"><div class="heading"><h2>Original text</h2><span id="inputCount">0 words</span></div>
+<textarea id="inputText" placeholder="Paste an article, paragraph, or document here..."></textarea>
+<div class="upload"><label for="fileInput">Choose TXT or PDF</label><input id="fileInput" type="file" accept=".txt,.pdf"><span id="fileName">No file selected</span></div>
+<div class="controls"><label>Summary length<select id="length"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="detailed">Detailed</option></select></label>
+<label>Output language<select id="language"><option value="same">Same as input</option><option>English</option><option>Tamil</option><option>Hindi</option><option>French</option><option>Spanish</option><option>German</option></select></label></div>
+<div class="actions"><button id="summarizeBtn">Summarize text</button><button id="clearBtn" class="secondary">Clear</button></div><p id="status" role="status"></p></section>
+<section class="panel"><div class="heading"><h2>Generated summary</h2><span id="outputCount">0 words</span></div>
+<div id="summary" class="summary">Your summary will appear here.</div><button id="copyBtn" class="secondary" disabled>Copy summary</button></section>
+<footer>Built with Python, Flask, and an LLM API.</footer></main><script src="{{ url_for('static', filename='script.js') }}"></script></body></html>

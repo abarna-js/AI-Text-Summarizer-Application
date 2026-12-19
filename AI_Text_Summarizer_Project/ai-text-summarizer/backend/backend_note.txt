@@ -1,0 +1,1 @@
+Backend Python modules are kept at the project root for easy Flask execution: app.py, summarizer.py, llm_handler.py, text_processor.py.\n
